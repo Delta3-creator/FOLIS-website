@@ -43,11 +43,11 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageId) => void }
         onBackHome={() => onNavigate('home')}
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-[#E4F0FE] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="flex flex-col items-center rounded-[2.25rem] bg-[#E6F3F6] p-8 text-center">
+              <div className="flex flex-col items-center rounded-[2.25rem] bg-[#D3E5FA] p-8 text-center">
                 <span className="flex h-36 w-36 items-center justify-center overflow-hidden rounded-full bg-white p-2 shadow-md">
                   <img
                     src={SCHOOL_BADGE_SRC}
@@ -55,13 +55,13 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageId) => void }
                     className="h-full w-full rounded-full object-contain"
                   />
                 </span>
-                <p className="mt-5 font-display text-2xl font-bold text-[#17394A]">
+                <p className="mt-5 font-display text-2xl font-bold text-[#05182B]">
                   {SCHOOL_INFO.name}
                 </p>
-                <p className="mt-1 text-sm font-medium italic text-[#8A5F3C]">
+                <p className="mt-1 text-sm font-medium italic text-[#A3120B]">
                   &ldquo;{SCHOOL_INFO.motto}&rdquo;
                 </p>
-                <p className="mt-3 text-xs text-[#17394A]/65">
+                <p className="mt-3 text-xs text-[#05182B]/65">
                   Badge symbols: Heart &amp; flower (love and care), open book
                   (learning), graduation cap (achievement).
                 </p>
@@ -69,10 +69,10 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageId) => void }
             </div>
             <div className="space-y-6 lg:col-span-7">
               <div>
-                <h2 className="font-display text-2xl font-bold text-[#28576F] sm:text-3xl">
+                <h2 className="font-display text-2xl font-bold text-[#A3120B] sm:text-3xl">
                   Our Story
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#17394A]/78 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-[#05182B]/78 sm:text-base">
                   {SCHOOL_INFO.name} is a school in {SCHOOL_INFO.town}, in the
                   Greater Accra Region of Ghana. We teach {SCHOOL_INFO.levelsLabel},
                   so children can learn and grow with us from their earliest years
@@ -80,33 +80,33 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageId) => void }
                 </p>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
-                <div className="rounded-3xl bg-[#F1F9FA] p-6 ring-1 ring-[#17394A]/6">
-                  <h3 className="font-display text-xl font-semibold text-[#17394A]">
+                <div className="rounded-3xl bg-[#F3F8FF] p-6 ring-1 ring-[#05182B]/6">
+                  <h3 className="font-display text-xl font-semibold text-[#05182B]">
                     Our Mission
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#17394A]/75">
+                  <p className="mt-2 text-sm leading-relaxed text-[#05182B]/75">
                     To give every child strong literacy and numeracy, good morals, and
                     the confidence to use what they learn, in a school led by love.
                   </p>
                 </div>
-                <div className="rounded-3xl bg-[#F1F9FA] p-6 ring-1 ring-[#17394A]/6">
-                  <h3 className="font-display text-xl font-semibold text-[#17394A]">
+                <div className="rounded-3xl bg-[#F3F8FF] p-6 ring-1 ring-[#05182B]/6">
+                  <h3 className="font-display text-xl font-semibold text-[#05182B]">
                     Our Vision
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#17394A]/75">
+                  <p className="mt-2 text-sm leading-relaxed text-[#05182B]/75">
                     To raise knowledgeable, caring, and responsible young people who
                     serve their families, their community, and Ghana.
                   </p>
                 </div>
               </div>
-              <div className="rounded-3xl bg-[#E6F3F6] p-6 ring-1 ring-[#28576F]/20">
+              <div className="rounded-3xl bg-[#D3E5FA] p-6 ring-1 ring-[#05182B]/20">
                 <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#28576F]" />
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#05182B]" />
                   <div>
-                    <h3 className="font-display text-lg font-semibold text-[#17394A]">
+                    <h3 className="font-display text-lg font-semibold text-[#05182B]">
                       Safeguarding &amp; Photo Consent Policy
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#17394A]/75">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#05182B]/75">
                       We protect children’s privacy online. Pupils’ photographs are
                       only uploaded after signed parental consent is confirmed, and
                       full pupil names are never displayed beside images.
@@ -155,27 +155,27 @@ export function AdmissionsPage({ onNavigate }: { onNavigate: (page: PageId) => v
         onBackHome={() => onNavigate('home')}
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-[#E4F0FE] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-10 lg:col-span-7">
               <div>
-                <h2 className="font-display text-3xl font-bold text-[#28576F]">
+                <h2 className="font-display text-3xl font-bold text-[#A3120B]">
                   How to Apply
                 </h2>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   {steps.map((s) => (
                     <div
                       key={s.num}
-                      className="rounded-3xl bg-[#F1F9FA] p-6 ring-1 ring-[#17394A]/6"
+                      className="rounded-3xl bg-[#F3F8FF] p-6 ring-1 ring-[#05182B]/6"
                     >
-                      <p className="text-xs font-semibold text-[#8A5F3C]">
+                      <p className="text-xs font-semibold text-[#A3120B]">
                         Step {s.num}
                       </p>
-                      <h3 className="mt-1.5 font-display text-xl font-semibold text-[#17394A]">
+                      <h3 className="mt-1.5 font-display text-xl font-semibold text-[#05182B]">
                         {s.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#17394A]/75">
+                      <p className="mt-2 text-sm leading-relaxed text-[#05182B]/75">
                         {s.detail}
                       </p>
                     </div>
@@ -184,10 +184,10 @@ export function AdmissionsPage({ onNavigate }: { onNavigate: (page: PageId) => v
               </div>
 
               <div>
-                <h2 className="font-display text-2xl font-bold text-[#28576F]">
+                <h2 className="font-display text-2xl font-bold text-[#A3120B]">
                   Documents Checklist
                 </h2>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#17394A]/80">
+                <ul className="mt-4 space-y-2.5 text-sm text-[#05182B]/80">
                   {[
                     'Completed admission application form',
                     'Copy of birth certificate or weighing card',
@@ -196,25 +196,25 @@ export function AdmissionsPage({ onNavigate }: { onNavigate: (page: PageId) => v
                     'Completed parental photo consent sheet (optional)',
                   ].map((doc) => (
                     <li key={doc} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#28576F]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1F6B45]" />
                       <span>{doc}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-3xl bg-[#E6F3F6] p-6">
-                <h3 className="font-display text-xl font-semibold text-[#17394A]">
+              <div className="rounded-3xl bg-[#D3E5FA] p-6">
+                <h3 className="font-display text-xl font-semibold text-[#05182B]">
                   Fee Schedule &amp; Uniform Details
                 </h3>
-                <p className="mt-2 text-sm text-[#17394A]/75">
+                <p className="mt-2 text-sm text-[#05182B]/75">
                   Please collect the current term fee sheet and uniform list from the
                   school office, or call {SCHOOL_INFO.phone}.
                 </p>
                 <button
                   type="button"
                   onClick={() => onNavigate('resources')}
-                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-[#28576F] px-5 text-xs font-semibold text-white hover:bg-[#1E4558]"
+                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-[#A3120B] px-5 text-xs font-semibold text-white hover:bg-[#7A0806]"
                 >
                   <FileText className="h-4 w-4" />
                   <span>Go to Resources &amp; Forms</span>
@@ -252,13 +252,13 @@ export function NewsGalleryPage({ onNavigate }: { onNavigate: (page: PageId) => 
         onBackHome={() => onNavigate('home')}
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-[#E4F0FE] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-3xl font-bold text-[#28576F]">
+            <h2 className="font-display text-3xl font-bold text-[#A3120B]">
               Latest Updates
             </h2>
-            <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#E6F3F6] p-1">
+            <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#D3E5FA] p-1">
               {(['All', 'News', 'Event', 'Announcement'] as const).map((t) => (
                 <button
                   key={t}
@@ -266,8 +266,8 @@ export function NewsGalleryPage({ onNavigate }: { onNavigate: (page: PageId) => 
                   onClick={() => setFilter(t)}
                   className={`h-9 rounded-full px-4 text-xs font-semibold transition-colors ${
                     filter === t
-                      ? 'bg-[#28576F] text-white'
-                      : 'text-[#17394A]/80 hover:bg-white'
+                      ? 'bg-[#A3120B] text-white'
+                      : 'text-[#05182B]/80 hover:bg-white'
                   }`}
                 >
                   {t}
@@ -278,28 +278,28 @@ export function NewsGalleryPage({ onNavigate }: { onNavigate: (page: PageId) => 
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {items.length === 0 && (
-              <p className="text-sm text-[#17394A]/70">Nothing to show here at the moment.</p>
+              <p className="text-sm text-[#05182B]/70">Nothing to show here at the moment.</p>
             )}
             {items.map((item) => (
               <article
                 key={item.id}
-                className="flex gap-4 rounded-3xl bg-[#F1F9FA] p-6 ring-1 ring-[#17394A]/6"
+                className="flex gap-4 rounded-3xl bg-[#F3F8FF] p-6 ring-1 ring-[#05182B]/6"
               >
-                <div className="flex h-[4.5rem] w-[4rem] shrink-0 flex-col items-center justify-center rounded-2xl bg-[#28576F] text-white">
+                <div className="flex h-[4.5rem] w-[4rem] shrink-0 flex-col items-center justify-center rounded-2xl bg-[#A3120B] text-white">
                   <span className="font-display text-lg font-bold tabular-nums">
                     {item.day}
                   </span>
-                  <span className="text-[11px] text-[#E6F3F6]/85">{item.month}</span>
+                  <span className="text-[11px] text-[#D3E5FA]/85">{item.month}</span>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[#17394A]/60">
-                    <span className="text-[#8A5F3C]">{item.type}</span> &middot;{' '}
+                  <p className="text-xs font-medium text-[#05182B]/60">
+                    <span className="text-[#A3120B]">{item.type}</span> &middot;{' '}
                     {item.location}
                   </p>
-                  <h3 className="mt-1 font-display text-xl font-semibold text-[#17394A]">
+                  <h3 className="mt-1 font-display text-xl font-semibold text-[#05182B]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#17394A]/75">
+                  <p className="mt-2 text-sm leading-relaxed text-[#05182B]/75">
                     {item.summary}
                   </p>
                 </div>
@@ -309,24 +309,24 @@ export function NewsGalleryPage({ onNavigate }: { onNavigate: (page: PageId) => 
 
           {OFFICIAL_NOTICES.length > 0 && (
             <div className="mt-16">
-              <h2 className="font-display text-3xl font-bold text-[#28576F]">
+              <h2 className="font-display text-3xl font-bold text-[#A3120B]">
                 From the Ghana Education Service
               </h2>
-              <p className="mt-2 text-sm text-[#17394A]/70">
+              <p className="mt-2 text-sm text-[#05182B]/70">
                 Recent headlines from the official GES and NaCCA websites. Links open
                 on their sites.
               </p>
-              <ul className="mt-6 divide-y divide-[#17394A]/10 border-y border-[#17394A]/10">
+              <ul className="mt-6 divide-y divide-[#05182B]/10 border-y border-[#05182B]/10">
                 {OFFICIAL_NOTICES.map((item) => (
                   <li key={item.url}>
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-baseline justify-between gap-4 py-4 font-semibold text-[#17394A] hover:text-[#8A5F3C]"
+                      className="flex items-baseline justify-between gap-4 py-4 font-semibold text-[#05182B] hover:text-[#A3120B]"
                     >
                       <span>{item.title}</span>
-                      <span className="shrink-0 text-xs font-medium text-[#17394A]/65">
+                      <span className="shrink-0 text-xs font-medium text-[#05182B]/65">
                         {item.source}
                       </span>
                     </a>
@@ -337,10 +337,10 @@ export function NewsGalleryPage({ onNavigate }: { onNavigate: (page: PageId) => 
           )}
 
           <div className="mt-16">
-            <h2 className="font-display text-3xl font-bold text-[#28576F]">
+            <h2 className="font-display text-3xl font-bold text-[#A3120B]">
               Campus Photo Gallery
             </h2>
-            <p className="mt-2 text-sm text-[#17394A]/70">
+            <p className="mt-2 text-sm text-[#05182B]/70">
               Music, culture, performance, and community at Flower of Love. No
               pupils&apos; full names are published.
             </p>
@@ -352,10 +352,10 @@ export function NewsGalleryPage({ onNavigate }: { onNavigate: (page: PageId) => 
                 >
                   <Photo id={tile.photo} className="aspect-[4/3] w-full" />
                   <figcaption className="flex items-baseline justify-between px-5 py-4">
-                    <span className="font-display text-lg font-semibold text-[#17394A]">
+                    <span className="font-display text-lg font-semibold text-[#05182B]">
                       {tile.title}
                     </span>
-                    <span className="text-xs text-[#17394A]/55">{tile.category}</span>
+                    <span className="text-xs text-[#05182B]/70">{tile.category}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -380,12 +380,12 @@ export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => voi
         onBackHome={() => onNavigate('home')}
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-[#E4F0FE] py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <p className="mb-6 font-display text-xl font-semibold text-[#17394A]">
+          <p className="mb-6 font-display text-xl font-semibold text-[#05182B]">
             {SCHOOL_YEAR.status}
           </p>
-          <div className="inline-flex flex-wrap gap-1.5 rounded-full bg-[#E6F3F6] p-1.5">
+          <div className="inline-flex flex-wrap gap-1.5 rounded-full bg-[#D3E5FA] p-1.5">
             {([1, 2, 3] as const).map((term) => (
               <button
                 key={term}
@@ -393,8 +393,8 @@ export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => voi
                 onClick={() => setActiveTerm(term)}
                 className={`inline-flex h-10 items-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors ${
                   activeTerm === term
-                    ? 'bg-[#28576F] text-white'
-                    : 'text-[#17394A]/80 hover:bg-white'
+                    ? 'bg-[#A3120B] text-white'
+                    : 'text-[#05182B]/80 hover:bg-white'
                 }`}
               >
                 <CalendarDays className="h-4 w-4" aria-hidden="true" />
@@ -403,10 +403,10 @@ export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => voi
             ))}
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-3xl bg-white ring-1 ring-[#17394A]/10 soft-card-shadow">
+          <div className="mt-8 overflow-hidden rounded-3xl bg-white ring-1 ring-[#05182B]/10 soft-card-shadow">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#E6F3F6] text-xs font-semibold text-[#17394A]">
+                <thead className="bg-[#D3E5FA] text-xs font-semibold text-[#05182B]">
                   <tr>
                     <th className="px-5 py-4">Date</th>
                     <th className="px-5 py-4">Event</th>
@@ -414,24 +414,24 @@ export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => voi
                     <th className="px-5 py-4">Type</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#17394A]/8">
+                <tbody className="divide-y divide-[#05182B]/8">
                   {entries.map((entry) => (
-                    <tr key={entry.id} className="hover:bg-[#F1F9FA]">
-                      <td className="whitespace-nowrap px-5 py-4 font-medium text-[#8A5F3C] tabular-nums">
+                    <tr key={entry.id} className="hover:bg-[#F3F8FF]">
+                      <td className="whitespace-nowrap px-5 py-4 font-medium text-[#A3120B] tabular-nums">
                         {entry.dateLabel}
                       </td>
-                      <td className="px-5 py-4 font-semibold text-[#17394A]">
+                      <td className="px-5 py-4 font-semibold text-[#05182B]">
                         {entry.event}
                         {entry.past && (
-                          <span className="ml-2 text-xs font-normal text-[#17394A]/60">
+                          <span className="ml-2 text-xs font-normal text-[#05182B]/60">
                             Past
                           </span>
                         )}
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-[#17394A]/75">
+                      <td className="whitespace-nowrap px-5 py-4 text-[#05182B]/75">
                         {entry.audience}
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-xs text-[#17394A]/65">
+                      <td className="whitespace-nowrap px-5 py-4 text-xs text-[#05182B]/65">
                         {entry.category}
                       </td>
                     </tr>
@@ -441,7 +441,7 @@ export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => voi
             </div>
           </div>
 
-          <p className="mt-5 text-xs text-[#17394A]/60">
+          <p className="mt-5 text-xs text-[#05182B]/60">
             Term, mid-term, and BECE dates are from the {SCHOOL_YEAR.source}. Dates
             marked “To be announced” are
             set by the school. Please confirm with the office before making plans.
@@ -479,12 +479,12 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (page: PageId) => vo
         onBackHome={() => onNavigate('home')}
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-[#E4F0FE] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="relative w-full md:max-w-md">
               <Search
-                className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#17394A]/45"
+                className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#05182B]/45"
                 aria-hidden="true"
               />
               <input
@@ -493,11 +493,11 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (page: PageId) => vo
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search booklists, forms, syllabus..."
                 aria-label="Search school resources"
-                className="h-11 w-full rounded-full border border-[#17394A]/15 bg-[#F6FBFB] pr-4 pl-11 text-sm text-[#17394A] focus:border-[#8A5F3C] focus:bg-white focus:outline-none"
+                className="h-11 w-full rounded-full border border-[#05182B]/15 bg-[#F3F8FF] pr-4 pl-11 text-sm text-[#05182B] focus:border-[#A3120B] focus:bg-white focus:outline-none"
               />
             </div>
 
-            <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#E6F3F6] p-1">
+            <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#D3E5FA] p-1">
               {['All Levels', 'KG', 'Primary', 'JHS'].map((lvl) => (
                 <button
                   key={lvl}
@@ -505,8 +505,8 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (page: PageId) => vo
                   onClick={() => setLevelFilter(lvl)}
                   className={`h-9 rounded-full px-4 text-xs font-semibold transition-colors ${
                     levelFilter === lvl
-                      ? 'bg-[#28576F] text-white'
-                      : 'text-[#17394A]/80 hover:bg-white'
+                      ? 'bg-[#A3120B] text-white'
+                      : 'text-[#05182B]/80 hover:bg-white'
                   }`}
                 >
                   {lvl}
@@ -516,11 +516,11 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (page: PageId) => vo
           </div>
 
           {results.length === 0 ? (
-            <div className="mt-10 rounded-3xl bg-[#F1F9FA] p-10 text-center">
-              <p className="font-display text-xl font-semibold text-[#17394A]">
+            <div className="mt-10 rounded-3xl bg-[#F3F8FF] p-10 text-center">
+              <p className="font-display text-xl font-semibold text-[#05182B]">
                 No matching documents found
               </p>
-              <p className="mt-2 text-sm text-[#17394A]/65">
+              <p className="mt-2 text-sm text-[#05182B]/65">
                 Try a different search word or reset the class level filter.
               </p>
             </div>
@@ -529,22 +529,22 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (page: PageId) => vo
               {results.map((res) => (
                 <article
                   key={res.id}
-                  className="flex flex-col justify-between rounded-3xl bg-white p-6 ring-1 ring-[#17394A]/10 soft-card-shadow"
+                  className="flex flex-col justify-between rounded-3xl bg-white p-6 ring-1 ring-[#05182B]/10 soft-card-shadow"
                 >
                   <div>
-                    <p className="text-xs font-medium text-[#17394A]/60">
-                      <span className="text-[#8A5F3C]">{res.category}</span>{' '}
+                    <p className="text-xs font-medium text-[#05182B]/60">
+                      <span className="text-[#A3120B]">{res.category}</span>{' '}
                       &middot; {res.classLevel} &middot; {res.term}
                     </p>
-                    <h3 className="mt-2 font-display text-xl font-semibold text-[#17394A]">
+                    <h3 className="mt-2 font-display text-xl font-semibold text-[#05182B]">
                       {res.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#17394A]/75">
+                    <p className="mt-2 text-sm leading-relaxed text-[#05182B]/75">
                       {res.description}
                     </p>
                   </div>
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#17394A]/8 pt-4">
-                    <span className="text-xs text-[#17394A]/55">
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#05182B]/8 pt-4">
+                    <span className="text-xs text-[#05182B]/70">
                       Available from the school office
                     </span>
                     <a
@@ -553,7 +553,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (page: PageId) => vo
                       )}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#E6F3F6] px-4 text-xs font-semibold text-[#17394A] whitespace-nowrap transition-colors hover:bg-[#28576F] hover:text-white"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#D3E5FA] px-4 text-xs font-semibold text-[#05182B] whitespace-nowrap transition-colors hover:bg-[#A3120B] hover:text-white"
                     >
                       <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Request a copy</span>
@@ -583,27 +583,27 @@ export function ContactPage({ onNavigate }: { onNavigate: (page: PageId) => void
         onBackHome={() => onNavigate('home')}
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-[#E4F0FE] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl bg-[#E6F3F6] p-7">
-                <h2 className="font-display text-2xl font-bold text-[#28576F]">
+              <div className="rounded-3xl bg-[#D3E5FA] p-7">
+                <h2 className="font-display text-2xl font-bold text-[#A3120B]">
                   School Office Details
                 </h2>
-                <dl className="mt-5 space-y-4 text-sm text-[#17394A]/85">
+                <dl className="mt-5 space-y-4 text-sm text-[#05182B]/85">
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#8A5F3C]" />
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#A3120B]" />
                     <div>
-                      <dt className="font-semibold text-[#17394A]">Location</dt>
+                      <dt className="font-semibold text-[#05182B]">Location</dt>
                       <dd>{SCHOOL_INFO.address}</dd>
                       <dd>{SCHOOL_INFO.landmark}</dd>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#8A5F3C]" />
+                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#A3120B]" />
                     <div>
-                      <dt className="font-semibold text-[#17394A]">Phone</dt>
+                      <dt className="font-semibold text-[#05182B]">Phone</dt>
                       <dd>
                         <a className="hover:underline" href={`tel:${SCHOOL_INFO.phone.replace(/[^\d+]/g, '')}`}>
                           {SCHOOL_INFO.phone}
@@ -618,17 +618,17 @@ export function ContactPage({ onNavigate }: { onNavigate: (page: PageId) => void
                   </div>
                   {SCHOOL_INFO.email && (
                     <div className="flex items-start gap-3">
-                      <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#8A5F3C]" />
+                      <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#A3120B]" />
                       <div>
-                        <dt className="font-semibold text-[#17394A]">Email</dt>
+                        <dt className="font-semibold text-[#05182B]">Email</dt>
                         <dd>{SCHOOL_INFO.email}</dd>
                       </div>
                     </div>
                   )}
                   <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#8A5F3C]" />
+                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#A3120B]" />
                     <div>
-                      <dt className="font-semibold text-[#17394A]">Office Hours</dt>
+                      <dt className="font-semibold text-[#05182B]">Office Hours</dt>
                       <dd>{SCHOOL_INFO.hours}</dd>
                     </div>
                   </div>
@@ -638,7 +638,7 @@ export function ContactPage({ onNavigate }: { onNavigate: (page: PageId) => void
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#28576F] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1E4558]"
+                  className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#A3120B] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#7A0806]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Message Office on WhatsApp</span>
@@ -672,25 +672,25 @@ export function StaffGuidePage({ onNavigate }: { onNavigate: (page: PageId) => v
         onBackHome={() => onNavigate('home')}
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-[#E4F0FE] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
             {STAFF_ROLES.map((r) => (
               <div
                 key={r.role}
-                className="rounded-3xl bg-[#F1F9FA] p-7 ring-1 ring-[#17394A]/8"
+                className="rounded-3xl bg-[#F3F8FF] p-7 ring-1 ring-[#05182B]/8"
               >
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8A5F3C]">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A3120B]">
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{r.access}</span>
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-[#28576F]">
+                <h2 className="mt-2 font-display text-2xl font-bold text-[#A3120B]">
                   {r.role}
                 </h2>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#17394A]/80">
+                <ul className="mt-4 space-y-2.5 text-sm text-[#05182B]/80">
                   {r.capabilities.map((cap) => (
                     <li key={cap} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#28576F]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1F6B45]" />
                       <span>{cap}</span>
                     </li>
                   ))}
@@ -700,22 +700,22 @@ export function StaffGuidePage({ onNavigate }: { onNavigate: (page: PageId) => v
           </div>
 
           <div className="mt-14">
-            <h2 className="font-display text-3xl font-bold text-[#28576F]">
+            <h2 className="font-display text-3xl font-bold text-[#A3120B]">
               5-Step Everyday Staff Checklist
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {STAFF_GUIDE_STEPS.map((s) => (
                 <div
                   key={s.step}
-                  className="rounded-3xl bg-white p-6 ring-1 ring-[#17394A]/10 soft-card-shadow"
+                  className="rounded-3xl bg-white p-6 ring-1 ring-[#05182B]/10 soft-card-shadow"
                 >
-                  <p className="text-xs font-semibold text-[#28576F]">
+                  <p className="text-xs font-semibold text-[#05182B]">
                     Step {s.step}
                   </p>
-                  <h3 className="mt-1.5 font-display text-xl font-semibold text-[#17394A]">
+                  <h3 className="mt-1.5 font-display text-xl font-semibold text-[#05182B]">
                     {s.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#17394A]/75">
+                  <p className="mt-2 text-sm leading-relaxed text-[#05182B]/75">
                     {s.detail}
                   </p>
                 </div>
@@ -723,14 +723,14 @@ export function StaffGuidePage({ onNavigate }: { onNavigate: (page: PageId) => v
             </div>
           </div>
 
-          <div className="mt-12 rounded-3xl bg-[#E6F3F6] p-7">
+          <div className="mt-12 rounded-3xl bg-[#D3E5FA] p-7">
             <div className="flex items-start gap-3.5">
-              <Upload className="mt-0.5 h-5 w-5 shrink-0 text-[#8A5F3C]" />
+              <Upload className="mt-0.5 h-5 w-5 shrink-0 text-[#A3120B]" />
               <div>
-                <h3 className="font-display text-xl font-semibold text-[#17394A]">
+                <h3 className="font-display text-xl font-semibold text-[#05182B]">
                   Next Step After Homepage Approval
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#17394A]/78">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#05182B]/78">
                   Send us the school&apos;s email address, founding year, exact map
                   pin, and consented photos to complete the public pages. Staff
                   login, file uploads, and the admin dashboard come after that.

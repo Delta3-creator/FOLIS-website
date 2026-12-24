@@ -25,19 +25,19 @@ const ORDER_NOTE: Record<string, string> = {
 
 function TopicRow({ topic }: { topic: Topic }) {
   if (!topic.learn.length) {
-    return <li className="py-2.5 text-sm text-[#17394A]">{topic.name}</li>;
+    return <li className="py-2.5 text-sm text-[#05182B]">{topic.name}</li>;
   }
   return (
     <li>
       <details className="group">
-        <summary className="flex cursor-pointer list-none items-start justify-between gap-3 py-2.5 text-sm text-[#17394A] hover:text-[#8A5F3C] [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-start justify-between gap-3 py-2.5 text-sm text-[#05182B] hover:text-[#A3120B] [&::-webkit-details-marker]:hidden">
           <span>{topic.name}</span>
           <ChevronDown
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#17394A]/50 transition-transform group-open:rotate-180"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#05182B]/50 transition-transform group-open:rotate-180"
             aria-hidden="true"
           />
         </summary>
-        <ul className="mb-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#17394A]/75 marker:text-[#28576F]">
+        <ul className="mb-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#05182B]/75 marker:text-[#05182B]">
           {topic.learn.map((point) => (
             <li key={point} className="break-words">{point}</li>
           ))}
@@ -54,10 +54,10 @@ function SubjectCard({ subject, term }: { subject: Subject; term: TermNumber }) 
   const note = ORDER_NOTE[subject.basis];
 
   return (
-    <article className="mb-5 break-inside-avoid rounded-3xl bg-[#F1F9FA] p-6 ring-1 ring-[#17394A]/6">
-      <h3 className="font-display text-xl font-semibold text-[#17394A]">{subject.name}</h3>
-      {note && <p className="mt-1 text-xs text-[#17394A]/65">{note}</p>}
-      <ul className="mt-3 divide-y divide-[#17394A]/8 border-t border-[#17394A]/8">
+    <article className="mb-5 break-inside-avoid rounded-3xl bg-[#F3F8FF] p-6 ring-1 ring-[#05182B]/6">
+      <h3 className="font-display text-xl font-semibold text-[#05182B]">{subject.name}</h3>
+      {note && <p className="mt-1 text-xs text-[#05182B]/65">{note}</p>}
+      <ul className="mt-3 divide-y divide-[#05182B]/8 border-t border-[#05182B]/8">
         {shown.map((topic) => (
           <TopicRow key={topic.name} topic={topic} />
         ))}
@@ -67,7 +67,7 @@ function SubjectCard({ subject, term }: { subject: Subject; term: TermNumber }) 
           type="button"
           onClick={() => setShowAll(!showAll)}
           aria-expanded={showAll}
-          className="mt-3 text-sm font-semibold text-[#8A5F3C] hover:text-[#6E4A2D]"
+          className="mt-3 text-sm font-semibold text-[#A3120B] hover:text-[#7A0806]"
         >
           {showAll ? 'Show fewer topics' : `Show all ${topics.length} topics`}
         </button>
@@ -93,12 +93,12 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
         onBackHome={() => onNavigate('home')}
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-[#E4F0FE] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-10">
             {LEVELS.map((level) => (
               <div key={level} role="group" aria-label={`${level} classes`}>
-                <p className="mb-2 text-xs font-semibold text-[#17394A]/65">{level}</p>
+                <p className="mb-2 text-xs font-semibold text-[#05182B]/65">{level}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {curriculum.classes.filter((c) => c.level === level).map((c) => (
                     <button
@@ -108,8 +108,8 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
                       aria-pressed={c.id === classId}
                       className={`h-10 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
                         c.id === classId
-                          ? 'bg-[#28576F] text-white'
-                          : 'bg-[#E6F3F6] text-[#17394A]/80 hover:bg-[#D3E8ED]'
+                          ? 'bg-[#A3120B] text-white'
+                          : 'bg-[#D3E5FA] text-[#05182B]/80 hover:bg-[#C2D9F4]'
                       }`}
                     >
                       {c.name}
@@ -121,13 +121,13 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-3xl font-bold text-[#28576F]" aria-live="polite">
+            <h2 className="font-display text-3xl font-bold text-[#A3120B]" aria-live="polite">
               {active.name}, Term {term}
             </h2>
             <div
               role="group"
               aria-label="Term"
-              className="inline-flex gap-1 rounded-full bg-[#E6F3F6] p-1 ring-1 ring-[#17394A]/8"
+              className="inline-flex gap-1 rounded-full bg-[#D3E5FA] p-1 ring-1 ring-[#05182B]/8"
             >
               {([1, 2, 3] as const).map((t) => (
                 <button
@@ -136,7 +136,7 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
                   onClick={() => setTerm(t)}
                   aria-pressed={term === t}
                   className={`h-9 rounded-full px-4 text-xs font-semibold transition-colors ${
-                    term === t ? 'bg-[#28576F] text-white' : 'text-[#17394A]/75 hover:bg-white'
+                    term === t ? 'bg-[#A3120B] text-white' : 'text-[#05182B]/75 hover:bg-white'
                   }`}
                 >
                   Term {t}
@@ -151,7 +151,7 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
             ))}
           </div>
 
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#17394A]/70">
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#05182B]/70">
             Topics come from the national curriculum set by NaCCA and used by the Ghana
             Education Service. The order of topics is a guide: teachers may move them
             between terms, so ask the class teacher for the current scheme of learning.
