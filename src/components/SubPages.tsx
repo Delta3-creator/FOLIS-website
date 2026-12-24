@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowLeft,
   CalendarDays,
   Check,
   Clock,
@@ -16,50 +15,23 @@ import {
 } from 'lucide-react';
 import {
   ACTIVITIES,
-  CALENDAR_ENTRIES,
-  CURRICULUM_ITEMS,
   NEWS_ITEMS,
   PageId,
   RESOURCES,
   SCHOOL_BADGE_SRC,
   SCHOOL_INFO,
+  SCHOOL_YEAR,
   STAFF_GUIDE_STEPS,
   STAFF_ROLES,
 } from '../data/schoolContent';
+import type { TermNumber } from '../data/schoolYear';
+import officialNotices from '../data/official-notices.json';
+import { PageHeader } from './PageHeader';
 import { PhotoSlot } from './PhotoSlot';
 import { EnquiryForm } from './EnquiryForm';
 import { SchoolMap } from './SchoolMap';
 
-interface PageHeaderProps {
-  kicker: string;
-  title: string;
-  description: string;
-  onBackHome: () => void;
-}
-
-function PageHeader({ kicker, title, description, onBackHome }: PageHeaderProps) {
-  return (
-    <section className="bg-gradient-to-b from-[#E4F0FF] to-[#F6F9FF] pt-10 pb-12 sm:pt-14 sm:pb-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#000E1E]/70 transition-colors hover:text-[#A00D03]"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to Home</span>
-        </button>
-        <p className="mt-5 text-sm font-medium text-[#448D61]">{kicker}</p>
-        <h1 className="mt-2 max-w-3xl font-serif text-4xl font-bold tracking-tight text-[#A00D03] sm:text-5xl">
-          {title}
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#000E1E]/75">
-          {description}
-        </p>
-      </div>
-    </section>
-  );
-}
+const OFFICIAL_NOTICES: { source: string; title: string; url: string }[] = officialNotices.items;
 
 export function AboutPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
   return (
@@ -305,6 +277,9 @@ export function NewsGalleryPage({ onNavigate }: { onNavigate: (page: PageId) => 
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {items.length === 0 && (
+              <p className="text-sm text-[#000E1E]/70">Nothing to show here at the moment.</p>
+            )}
             {items.map((item) => (
               <article
                 key={item.id}
@@ -331,6 +306,35 @@ export function NewsGalleryPage({ onNavigate }: { onNavigate: (page: PageId) => 
               </article>
             ))}
           </div>
+
+          {OFFICIAL_NOTICES.length > 0 && (
+            <div className="mt-16">
+              <h2 className="font-serif text-3xl font-bold text-[#000E1E]">
+                From the Ghana Education Service
+              </h2>
+              <p className="mt-2 text-sm text-[#000E1E]/70">
+                Recent headlines from the official GES and NaCCA websites. Links open
+                on their sites.
+              </p>
+              <ul className="mt-6 divide-y divide-[#000E1E]/10 border-y border-[#000E1E]/10">
+                {OFFICIAL_NOTICES.map((item) => (
+                  <li key={item.url}>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-baseline justify-between gap-4 py-4 font-semibold text-[#000E1E] hover:text-[#A00D03]"
+                    >
+                      <span>{item.title}</span>
+                      <span className="shrink-0 text-xs font-medium text-[#000E1E]/65">
+                        {item.source}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="mt-16">
             <h2 className="font-serif text-3xl font-bold text-[#A00D03]">
@@ -368,8 +372,8 @@ export function NewsGalleryPage({ onNavigate }: { onNavigate: (page: PageId) => 
 }
 
 export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
-  const [activeTerm, setActiveTerm] = useState<'Term 1' | 'Term 2' | 'Term 3'>('Term 1');
-  const entries = CALENDAR_ENTRIES.filter((e) => e.term === activeTerm);
+  const [activeTerm, setActiveTerm] = useState<TermNumber>(SCHOOL_YEAR.term);
+  const entries = SCHOOL_YEAR.entries.filter((e) => e.term === activeTerm);
 
   return (
     <div className="animate-gentle-rise">
@@ -382,8 +386,11 @@ export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => voi
 
       <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <p className="mb-6 font-serif text-xl font-semibold text-[#000E1E]">
+            {SCHOOL_YEAR.status}
+          </p>
           <div className="inline-flex flex-wrap gap-1.5 rounded-full bg-[#E4F0FF] p-1.5">
-            {(['Term 1', 'Term 2', 'Term 3'] as const).map((term) => (
+            {([1, 2, 3] as const).map((term) => (
               <button
                 key={term}
                 type="button"
@@ -395,7 +402,7 @@ export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => voi
                 }`}
               >
                 <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                <span>{term}</span>
+                <span>Term {term}</span>
               </button>
             ))}
           </div>
@@ -419,6 +426,11 @@ export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => voi
                       </td>
                       <td className="px-5 py-4 font-semibold text-[#000E1E]">
                         {entry.event}
+                        {entry.past && (
+                          <span className="ml-2 text-xs font-normal text-[#000E1E]/60">
+                            Past
+                          </span>
+                        )}
                       </td>
                       <td className="whitespace-nowrap px-5 py-4 text-[#000E1E]/75">
                         {entry.audience}
@@ -434,91 +446,10 @@ export function CalendarPage({ onNavigate }: { onNavigate: (page: PageId) => voi
           </div>
 
           <p className="mt-5 text-xs text-[#000E1E]/60">
-            Term, mid-term, and BECE dates are from the Ghana Education Service
-            2026/2027 calendar for basic schools. Dates marked “To be announced” are
+            Term, mid-term, and BECE dates are from the {SCHOOL_YEAR.source}. Dates
+            marked “To be announced” are
             set by the school. Please confirm with the office before making plans.
           </p>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-export function CurriculumPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
-  const [level, setLevel] = useState<'KG' | 'Primary' | 'JHS'>('Primary');
-  const [term, setTerm] = useState<'All' | 'Term 1' | 'Term 2' | 'Term 3'>('All');
-
-  const items = CURRICULUM_ITEMS.filter(
-    (c) => c.level === level && (term === 'All' || c.term === term)
-  );
-
-  return (
-    <div className="animate-gentle-rise">
-      <PageHeader
-        kicker="Curriculum & Schemes of Learning"
-        title="Subjects by class level and term"
-        description="An outline of what learners study at each level. Topics and timing may vary by class, so ask the teacher for the current scheme of learning."
-        onBackHome={() => onNavigate('home')}
-      />
-
-      <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#E4F0FF] p-1">
-              {(['KG', 'Primary', 'JHS'] as const).map((lvl) => (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => setLevel(lvl)}
-                  className={`h-10 rounded-full px-5 text-sm font-semibold transition-colors ${
-                    level === lvl
-                      ? 'bg-[#A00D03] text-white'
-                      : 'text-[#000E1E]/80 hover:bg-white'
-                  }`}
-                >
-                  {lvl}
-                </button>
-              ))}
-            </div>
-
-            <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#F2F6FC] p-1 ring-1 ring-[#000E1E]/8">
-              {(['All', 'Term 1', 'Term 2', 'Term 3'] as const).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setTerm(t)}
-                  className={`h-9 rounded-full px-4 text-xs font-semibold transition-colors ${
-                    term === t
-                      ? 'bg-[#000E1E] text-white'
-                      : 'text-[#000E1E]/75 hover:bg-white'
-                  }`}
-                >
-                  {t === 'All' ? 'All Terms' : t}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col justify-between rounded-3xl bg-[#F6F9FF] p-6 ring-1 ring-[#000E1E]/6"
-              >
-                <div>
-                  <p className="text-xs font-medium text-[#000E1E]/60">
-                    {item.level} &middot; {item.term}
-                  </p>
-                  <h3 className="mt-2 font-serif text-xl font-semibold text-[#000E1E]">
-                    {item.subject}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#000E1E]/75">
-                    {item.overview}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
     </div>

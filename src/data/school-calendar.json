@@ -1,0 +1,40 @@
+{
+  "years": [
+    {
+      "year": "2026/2027",
+      "source": "Ghana Education Service 2026/2027 calendar for basic schools",
+      "terms": [
+        {
+          "term": 1,
+          "start": "2026-09-08",
+          "end": "2026-12-17",
+          "events": [
+            { "event": "New Parents’ Orientation & Meet-the-Teachers", "audience": "New Families", "category": "Meeting" },
+            { "start": "2026-11-05", "end": "2026-11-06", "event": "Mid-Term Break", "audience": "All Classes", "category": "Holiday", "summary": "Schools take the mid-term break on Thursday 5 and Friday 6 November 2026." },
+            { "event": "End-of-Term Examinations", "audience": "Primary & JHS", "category": "Academic" }
+          ]
+        },
+        {
+          "term": 2,
+          "start": "2027-01-05",
+          "end": "2027-03-25",
+          "events": [
+            { "start": "2027-03-06", "event": "Ghana’s Independence Day", "audience": "Whole School", "category": "Activity", "summary": "Ghana marks 70 years of independence, a time to celebrate our heritage and culture with our children." },
+            { "event": "PTA General Meeting", "audience": "Parents & Staff", "category": "Meeting" }
+          ]
+        },
+        {
+          "term": 3,
+          "start": "2027-04-20",
+          "end": "2027-07-22",
+          "events": [
+            { "event": "Mock Examinations (JHS 3)", "audience": "JHS 3 Candidates", "category": "Academic" },
+            { "start": "2027-05-05", "end": "2027-05-12", "event": "BECE 2027", "audience": "JHS 3 Candidates", "category": "Academic", "exam": "BECE", "summary": "The Basic Education Certificate Examination for JHS 3 candidates across Ghana." },
+            { "event": "Inter-House Sports & Open Day", "audience": "Whole School", "category": "Activity" },
+            { "event": "Speech, Prize-Giving & Graduation Day", "audience": "Families & Community", "category": "Activity" }
+          ]
+        }
+      ]
+    }
+  ]
+}
