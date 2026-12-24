@@ -25,19 +25,19 @@ const ORDER_NOTE: Record<string, string> = {
 
 function TopicRow({ topic }: { topic: Topic }) {
   if (!topic.learn.length) {
-    return <li className="py-2.5 text-sm text-[#000E1E]">{topic.name}</li>;
+    return <li className="py-2.5 text-sm text-[#1B1A1C]">{topic.name}</li>;
   }
   return (
     <li>
       <details className="group">
-        <summary className="flex cursor-pointer list-none items-start justify-between gap-3 py-2.5 text-sm text-[#000E1E] hover:text-[#A00D03] [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-start justify-between gap-3 py-2.5 text-sm text-[#1B1A1C] hover:text-[#C70064] [&::-webkit-details-marker]:hidden">
           <span>{topic.name}</span>
           <ChevronDown
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#000E1E]/50 transition-transform group-open:rotate-180"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#1B1A1C]/50 transition-transform group-open:rotate-180"
             aria-hidden="true"
           />
         </summary>
-        <ul className="mb-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#000E1E]/75 marker:text-[#448D61]">
+        <ul className="mb-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#1B1A1C]/75 marker:text-[#2F7095]">
           {topic.learn.map((point) => (
             <li key={point} className="break-words">{point}</li>
           ))}
@@ -54,10 +54,10 @@ function SubjectCard({ subject, term }: { subject: Subject; term: TermNumber }) 
   const note = ORDER_NOTE[subject.basis];
 
   return (
-    <article className="mb-5 break-inside-avoid rounded-3xl bg-[#F6F9FF] p-6 ring-1 ring-[#000E1E]/6">
-      <h3 className="font-serif text-xl font-semibold text-[#000E1E]">{subject.name}</h3>
-      {note && <p className="mt-1 text-xs text-[#000E1E]/65">{note}</p>}
-      <ul className="mt-3 divide-y divide-[#000E1E]/8 border-t border-[#000E1E]/8">
+    <article className="mb-5 break-inside-avoid rounded-3xl bg-[#F8F8F8] p-6 ring-1 ring-[#1B1A1C]/6">
+      <h3 className="font-display text-xl font-semibold text-[#1B1A1C]">{subject.name}</h3>
+      {note && <p className="mt-1 text-xs text-[#1B1A1C]/65">{note}</p>}
+      <ul className="mt-3 divide-y divide-[#1B1A1C]/8 border-t border-[#1B1A1C]/8">
         {shown.map((topic) => (
           <TopicRow key={topic.name} topic={topic} />
         ))}
@@ -67,7 +67,7 @@ function SubjectCard({ subject, term }: { subject: Subject; term: TermNumber }) 
           type="button"
           onClick={() => setShowAll(!showAll)}
           aria-expanded={showAll}
-          className="mt-3 text-sm font-semibold text-[#A00D03] hover:text-[#7D0902]"
+          className="mt-3 text-sm font-semibold text-[#C70064] hover:text-[#A80054]"
         >
           {showAll ? 'Show fewer topics' : `Show all ${topics.length} topics`}
         </button>
@@ -98,7 +98,7 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
           <div className="flex flex-col gap-5 lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-10">
             {LEVELS.map((level) => (
               <div key={level} role="group" aria-label={`${level} classes`}>
-                <p className="mb-2 text-xs font-semibold text-[#000E1E]/65">{level}</p>
+                <p className="mb-2 text-xs font-semibold text-[#1B1A1C]/65">{level}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {curriculum.classes.filter((c) => c.level === level).map((c) => (
                     <button
@@ -108,8 +108,8 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
                       aria-pressed={c.id === classId}
                       className={`h-10 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
                         c.id === classId
-                          ? 'bg-[#A00D03] text-white'
-                          : 'bg-[#E4F0FF] text-[#000E1E]/80 hover:bg-[#D3E5FC]'
+                          ? 'bg-[#00CC2F] text-[#1B1A1C]'
+                          : 'bg-[#F3F3F4] text-[#1B1A1C]/80 hover:bg-[#E4E4E6]'
                       }`}
                     >
                       {c.name}
@@ -121,13 +121,13 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-serif text-3xl font-bold text-[#000E1E]" aria-live="polite">
+            <h2 className="font-display text-3xl font-bold text-[#1B1A1C]" aria-live="polite">
               {active.name}, Term {term}
             </h2>
             <div
               role="group"
               aria-label="Term"
-              className="inline-flex gap-1 rounded-full bg-[#F2F6FC] p-1 ring-1 ring-[#000E1E]/8"
+              className="inline-flex gap-1 rounded-full bg-[#F3F3F4] p-1 ring-1 ring-[#1B1A1C]/8"
             >
               {([1, 2, 3] as const).map((t) => (
                 <button
@@ -136,7 +136,7 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
                   onClick={() => setTerm(t)}
                   aria-pressed={term === t}
                   className={`h-9 rounded-full px-4 text-xs font-semibold transition-colors ${
-                    term === t ? 'bg-[#000E1E] text-white' : 'text-[#000E1E]/75 hover:bg-white'
+                    term === t ? 'bg-[#1B1A1C] text-white' : 'text-[#1B1A1C]/75 hover:bg-white'
                   }`}
                 >
                   Term {t}
@@ -151,7 +151,7 @@ export default function CurriculumPage({ onNavigate }: { onNavigate: (page: Page
             ))}
           </div>
 
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#000E1E]/70">
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#1B1A1C]/70">
             Topics come from the national curriculum set by NaCCA and used by the Ghana
             Education Service. The order of topics is a guide: teachers may move them
             between terms, so ask the class teacher for the current scheme of learning.

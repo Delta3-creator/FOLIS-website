@@ -17,14 +17,14 @@ export function SchoolMap({ className = '' }: { className?: string }) {
   }, []);
 
   return (
-    <div className={`overflow-hidden rounded-3xl bg-white ring-1 ring-[#000E1E]/8 soft-card-shadow ${className}`}>
+    <div className={`overflow-hidden rounded-3xl bg-white ring-1 ring-[#1B1A1C]/8 soft-card-shadow ${className}`}>
       {blocked ? (
-        <div className="flex h-72 w-full flex-col items-center justify-center bg-[#E4F0FF] p-6 text-center sm:h-80">
-          <MapPin className="h-8 w-8 text-[#A00D03]" aria-hidden="true" />
-          <p className="mt-3 font-serif text-lg font-semibold text-[#000E1E]">
+        <div className="flex h-72 w-full flex-col items-center justify-center bg-[#F3F3F4] p-6 text-center sm:h-80">
+          <MapPin className="h-8 w-8 text-[#C70064]" aria-hidden="true" />
+          <p className="mt-3 font-display text-lg font-semibold text-[#1B1A1C]">
             {SCHOOL_INFO.name}
           </p>
-          <p className="mt-1 max-w-xs text-sm text-[#000E1E]/75">
+          <p className="mt-1 max-w-xs text-sm text-[#1B1A1C]/75">
             The live map can&apos;t be shown in this viewer. Use the buttons below to
             open it in Google Maps.
           </p>
@@ -40,7 +40,7 @@ export function SchoolMap({ className = '' }: { className?: string }) {
         />
       )}
       <div className="p-5">
-        <p className="mb-3 text-xs leading-relaxed text-[#000E1E]/70">
+        <p className="mb-3 text-xs leading-relaxed text-[#1B1A1C]/70">
           Plus code: {SCHOOL_MAP.plusCode}
         </p>
         <div className="flex flex-wrap gap-2.5">
@@ -48,7 +48,7 @@ export function SchoolMap({ className = '' }: { className?: string }) {
             href={`https://www.google.com/maps/dir/?api=1&destination=${place}&destination_place_id=${SCHOOL_MAP.placeId}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#A00D03] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#7D0902]"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#00CC2F] px-5 text-xs font-semibold text-[#1B1A1C] transition-colors hover:bg-[#00B52A]"
           >
             <Navigation className="h-4 w-4" aria-hidden="true" />
             <span>Directions from my location</span>
@@ -57,7 +57,7 @@ export function SchoolMap({ className = '' }: { className?: string }) {
             href={`https://www.google.com/maps/search/?api=1&query=${place}&query_place_id=${SCHOOL_MAP.placeId}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-[#000E1E]/18 px-5 text-xs font-semibold text-[#000E1E] transition-colors hover:bg-[#E4F0FF]"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-[#1B1A1C]/18 px-5 text-xs font-semibold text-[#1B1A1C] transition-colors hover:bg-[#F3F3F4]"
           >
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
             <span>Open in Google Maps</span>
