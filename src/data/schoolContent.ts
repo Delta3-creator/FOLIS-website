@@ -12,7 +12,7 @@ export type PageId =
 export const SCHOOL_BADGE_SRC = '/assets/aistudio/IMG-20260123-WA0000_3_f4a12418.jpg';
 
 export const SCHOOL_INFO = {
-  name: 'Flower of Love Int. School',
+  name: 'Flower of Love International School',
   shortName: 'Flower of Love',
   motto: 'Knowledge is Power',
   town: 'La, Accra',
@@ -310,7 +310,7 @@ export const RESOURCES: SchoolResource[] = [
     category: 'Form',
     classLevel: 'All Levels',
     term: 'Annual',
-    description: 'Printable enquiry and registration form for new families joining Flower of Love Int. School.',
+    description: 'Printable enquiry and registration form for new families joining Flower of Love International School.',
   },
   {
     id: 'r2',
