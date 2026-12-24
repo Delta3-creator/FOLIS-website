@@ -85,19 +85,19 @@ export function EnquiryForm({
   return (
     <div
       id={id}
-      className={`rounded-3xl bg-white ring-1 ring-[#1B1A1C]/8 soft-card-shadow ${
+      className={`rounded-3xl bg-white ring-1 ring-[#17394A]/8 soft-card-shadow ${
         compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'
       }`}
     >
       {submitted ? (
         <div className="flex flex-col items-start py-4">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#2F7095]/12 text-[#2F7095]">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#28576F]/12 text-[#28576F]">
             <CheckCircle2 className="h-6 w-6" />
           </span>
-          <h3 className="mt-4 font-display text-2xl font-semibold text-[#1B1A1C]">
+          <h3 className="mt-4 font-display text-2xl font-semibold text-[#17394A]">
             One last step, {parentName.split(' ')[0]}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#1B1A1C]/75">
+          <p className="mt-2 text-sm leading-relaxed text-[#17394A]/75">
             Your enquiry for <strong>{level}</strong> is ready but not sent yet.
             Tap below to send it to the school office on WhatsApp, or call{' '}
             {SCHOOL_INFO.phone}.
@@ -106,7 +106,7 @@ export function EnquiryForm({
             <button
               type="button"
               onClick={resetForm}
-              className="inline-flex h-10 items-center justify-center rounded-full border border-[#1B1A1C]/18 px-5 text-sm font-semibold text-[#1B1A1C] transition-colors hover:bg-[#F3F3F4]"
+              className="inline-flex h-10 items-center justify-center rounded-full border border-[#17394A]/18 px-5 text-sm font-semibold text-[#17394A] transition-colors hover:bg-[#E6F3F6]"
             >
               Start again
             </button>
@@ -114,7 +114,7 @@ export function EnquiryForm({
               href={enquiryHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#2F7095] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#245A79]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#28576F] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1E4558]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Send on WhatsApp</span>
@@ -123,10 +123,10 @@ export function EnquiryForm({
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate>
-          <h3 className="font-display text-xl font-semibold text-[#1B1A1C] sm:text-2xl">
+          <h3 className="font-display text-xl font-semibold text-[#17394A] sm:text-2xl">
             {title}
           </h3>
-          <p className="mt-1 text-sm text-[#1B1A1C]/70">{subtitle}</p>
+          <p className="mt-1 text-sm text-[#17394A]/70">{subtitle}</p>
 
           {/* Hidden anti-spam honeypot field */}
           <div className="sr-only" aria-hidden="true">
@@ -145,7 +145,7 @@ export function EnquiryForm({
             <div>
               <label
                 htmlFor={`${id || 'enquiry'}-name`}
-                className="mb-1 block text-xs font-semibold text-[#1B1A1C]/85"
+                className="mb-1 block text-xs font-semibold text-[#17394A]/85"
               >
                 Parent or Guardian Name
               </label>
@@ -156,7 +156,7 @@ export function EnquiryForm({
                 value={parentName}
                 onChange={(e) => setParentName(e.target.value)}
                 placeholder="e.g. Ama Mensah"
-                className="h-11 w-full rounded-xl border border-[#1B1A1C]/15 bg-[#FAFAFA] px-3.5 text-sm text-[#1B1A1C] placeholder:text-[#1B1A1C]/40 transition-colors focus:border-[#C70064] focus:bg-white focus:outline-none"
+                className="h-11 w-full rounded-xl border border-[#17394A]/15 bg-[#F6FBFB] px-3.5 text-sm text-[#17394A] placeholder:text-[#17394A]/40 transition-colors focus:border-[#8A5F3C] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -164,7 +164,7 @@ export function EnquiryForm({
               <div>
                 <label
                   htmlFor={`${id || 'enquiry'}-phone`}
-                  className="mb-1 block text-xs font-semibold text-[#1B1A1C]/85"
+                  className="mb-1 block text-xs font-semibold text-[#17394A]/85"
                 >
                   Phone / WhatsApp
                 </label>
@@ -175,14 +175,14 @@ export function EnquiryForm({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="024 XXX XXXX"
-                  className="h-11 w-full rounded-xl border border-[#1B1A1C]/15 bg-[#FAFAFA] px-3.5 text-sm text-[#1B1A1C] placeholder:text-[#1B1A1C]/40 transition-colors focus:border-[#C70064] focus:bg-white focus:outline-none"
+                  className="h-11 w-full rounded-xl border border-[#17394A]/15 bg-[#F6FBFB] px-3.5 text-sm text-[#17394A] placeholder:text-[#17394A]/40 transition-colors focus:border-[#8A5F3C] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor={`${id || 'enquiry'}-level`}
-                  className="mb-1 block text-xs font-semibold text-[#1B1A1C]/85"
+                  className="mb-1 block text-xs font-semibold text-[#17394A]/85"
                 >
                   Class Level
                 </label>
@@ -190,7 +190,7 @@ export function EnquiryForm({
                   id={`${id || 'enquiry'}-level`}
                   value={level}
                   onChange={(e) => setLevel(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#1B1A1C]/15 bg-[#FAFAFA] px-3.5 text-sm text-[#1B1A1C] transition-colors focus:border-[#C70064] focus:bg-white focus:outline-none"
+                  className="h-11 w-full rounded-xl border border-[#17394A]/15 bg-[#F6FBFB] px-3.5 text-sm text-[#17394A] transition-colors focus:border-[#8A5F3C] focus:bg-white focus:outline-none"
                 >
                   <option>Crèche</option>
                   <option>KG / Early Years</option>
@@ -205,9 +205,9 @@ export function EnquiryForm({
               <div>
                 <label
                   htmlFor={`${id || 'enquiry'}-email`}
-                  className="mb-1 block text-xs font-semibold text-[#1B1A1C]/85"
+                  className="mb-1 block text-xs font-semibold text-[#17394A]/85"
                 >
-                  Email Address <span className="font-normal text-[#1B1A1C]/55">(optional)</span>
+                  Email Address <span className="font-normal text-[#17394A]/55">(optional)</span>
                 </label>
                 <input
                   id={`${id || 'enquiry'}-email`}
@@ -215,7 +215,7 @@ export function EnquiryForm({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="h-11 w-full rounded-xl border border-[#1B1A1C]/15 bg-[#FAFAFA] px-3.5 text-sm text-[#1B1A1C] placeholder:text-[#1B1A1C]/40 transition-colors focus:border-[#C70064] focus:bg-white focus:outline-none"
+                  className="h-11 w-full rounded-xl border border-[#17394A]/15 bg-[#F6FBFB] px-3.5 text-sm text-[#17394A] placeholder:text-[#17394A]/40 transition-colors focus:border-[#8A5F3C] focus:bg-white focus:outline-none"
                 />
               </div>
             )}
@@ -223,9 +223,9 @@ export function EnquiryForm({
             <div>
               <label
                 htmlFor={`${id || 'enquiry'}-msg`}
-                className="mb-1 block text-xs font-semibold text-[#1B1A1C]/85"
+                className="mb-1 block text-xs font-semibold text-[#17394A]/85"
               >
-                Question or Visit Request <span className="font-normal text-[#1B1A1C]/55">(optional)</span>
+                Question or Visit Request <span className="font-normal text-[#17394A]/55">(optional)</span>
               </label>
               <textarea
                 id={`${id || 'enquiry'}-msg`}
@@ -233,7 +233,7 @@ export function EnquiryForm({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Ask about fees, term dates, or booking a campus visit..."
-                className="w-full rounded-xl border border-[#1B1A1C]/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-[#1B1A1C] placeholder:text-[#1B1A1C]/40 transition-colors focus:border-[#C70064] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#17394A]/15 bg-[#F6FBFB] px-3.5 py-2.5 text-sm text-[#17394A] placeholder:text-[#17394A]/40 transition-colors focus:border-[#8A5F3C] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -241,7 +241,7 @@ export function EnquiryForm({
           {error && (
             <p
               role="alert"
-              className="mt-3 rounded-xl bg-[#C70064]/8 px-3.5 py-2 text-xs font-medium text-[#C70064]"
+              className="mt-3 rounded-xl bg-[#8A5F3C]/8 px-3.5 py-2 text-xs font-medium text-[#8A5F3C]"
             >
               {error}
             </p>
@@ -250,7 +250,7 @@ export function EnquiryForm({
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="submit"
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#00CC2F] px-6 text-sm font-semibold text-[#1B1A1C] whitespace-nowrap transition-all duration-200 hover:bg-[#00B52A] active:scale-[0.98]"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#28576F] px-6 text-sm font-semibold text-white whitespace-nowrap transition-all duration-200 hover:bg-[#1E4558] active:scale-[0.98]"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               <span>Continue</span>
@@ -260,13 +260,13 @@ export function EnquiryForm({
               target="_blank"
               rel="noreferrer"
               aria-label="Chat with the school office on WhatsApp"
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#2F7095]/35 bg-[#2F7095]/8 px-4 text-sm font-semibold text-[#245A79] whitespace-nowrap transition-colors hover:bg-[#2F7095] hover:text-white"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#28576F]/35 bg-[#28576F]/8 px-4 text-sm font-semibold text-[#1E4558] whitespace-nowrap transition-colors hover:bg-[#28576F] hover:text-white"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>WhatsApp</span>
             </a>
           </div>
-          <p className="mt-2.5 text-[11px] text-[#1B1A1C]/55">
+          <p className="mt-2.5 text-[11px] text-[#17394A]/55">
             Your details go only to the school office, through WhatsApp.
           </p>
         </form>

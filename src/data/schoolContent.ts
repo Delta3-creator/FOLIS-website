@@ -1,3 +1,4 @@
+import type { PhotoId } from './photos';
 import { formatDates, getCalendarNews, getSchoolYear, type NewsItem } from './schoolYear';
 
 export const SCHOOL_YEAR = getSchoolYear();
@@ -15,12 +16,6 @@ export type PageId =
 
 export const SCHOOL_BADGE_SRC = '/assets/aistudio/IMG-20260123-WA0000_3_f4a12418.jpg';
 
-// The large arched picture on the home page. To use a school photo, put the file in
-// public/assets and set, for example:
-//   { src: '/assets/hero.jpg', alt: 'Pupils reading in class' }
-// Use only photos of pupils whose parents have given signed consent.
-export const HERO_PHOTO: { src: string; alt: string } | null = null;
-
 export const SCHOOL_INFO = {
   name: 'Flower of Love International School',
   shortName: 'Flower of Love',
@@ -29,6 +24,7 @@ export const SCHOOL_INFO = {
   country: 'Ghana',
   region: 'Greater Accra Region',
   address: 'CG 42 Odai Alakli, La, Accra · P.O. Box A60, La, Accra',
+  landmark: 'Behind the former Martin Luther School', // From the school's own banner
   phone: '+233 24 514 7820',
   phoneAlt: '+233 59 234 2654',
   whatsappNumber: '233245147820', // Assumes the first line is on WhatsApp — confirm
@@ -54,7 +50,7 @@ export interface Programme {
   levelTag: string;
   summary: string;
   highlights: string[];
-  photoVariant: 'pupils-outdoor' | 'arts' | 'pupils-reading' | 'pupils-stem';
+  photo?: PhotoId;
 }
 
 export const PROGRAMMES: Programme[] = [
@@ -67,7 +63,6 @@ export const PROGRAMMES: Programme[] = [
     summary:
       'Gentle daily care for our youngest children, with play, songs, stories, and rest that help them settle happily away from home.',
     highlights: ['Play & Movement', 'Songs & Storytelling', 'Early Social Skills'],
-    photoVariant: 'pupils-outdoor',
   },
   {
     id: 'early-years',
@@ -78,7 +73,7 @@ export const PROGRAMMES: Programme[] = [
     summary:
       'A warm, play-centred introduction to phonics, early numeracy, Ghanaian songs, and social confidence in a caring classroom setting.',
     highlights: ['Literacy & Phonics', 'Play-based Numeracy', 'Creative Arts & Music'],
-    photoVariant: 'arts',
+    photo: 'choir',
   },
   {
     id: 'primary',
@@ -89,7 +84,7 @@ export const PROGRAMMES: Programme[] = [
     summary:
       'Strong academic foundations aligned with the national curriculum, balancing reading fluency, mathematics, science inquiry, and moral values.',
     highlights: ['English & Ghanaian Languages', 'Mathematics & Science', 'Computing & Character'],
-    photoVariant: 'pupils-reading',
+    photo: 'primaryGroup',
   },
   {
     id: 'jhs',
@@ -100,7 +95,7 @@ export const PROGRAMMES: Programme[] = [
     summary:
       'Focused subject teaching, study discipline, and practical ICT skills preparing pupils confidently for national examinations and future pathways.',
     highlights: ['BECE Preparation', 'Practical ICT & STEM', 'Leadership & Debate'],
-    photoVariant: 'pupils-stem',
+    photo: 'olderPupils',
   },
 ];
 
@@ -130,59 +125,31 @@ export const STATS_BAND_FIGURES: KeyFigure[] = [
 ];
 
 export interface ActivityTile {
-  id: string;
+  photo: PhotoId;
   title: string;
   category: string;
-  caption: string;
-  variant: 'sports' | 'arts' | 'music' | 'library' | 'ict' | 'assembly';
   spanWide?: boolean;
 }
 
+/** School life shown on the home page. Each title describes what its photo shows. */
 export const ACTIVITIES: ActivityTile[] = [
-  {
-    id: 'reading',
-    title: 'Reading & Library Hour',
-    category: 'Literacy',
-    caption: 'Quiet reading time',
-    variant: 'library',
-    spanWide: true,
-  },
-  {
-    id: 'sports',
-    title: 'Athletics & Football',
-    category: 'Sports',
-    caption: 'Inter-house games',
-    variant: 'sports',
-  },
-  {
-    id: 'ict',
-    title: 'ICT & Practical Learning',
-    category: 'Technology',
-    caption: 'Computing lesson',
-    variant: 'ict',
-  },
-  {
-    id: 'arts',
-    title: 'Creative Arts & Culture',
-    category: 'Arts',
-    caption: 'Drumming and craft',
-    variant: 'arts',
-  },
-  {
-    id: 'music',
-    title: 'Choir & Debate Club',
-    category: 'Expression',
-    caption: 'Singing and speaking',
-    variant: 'music',
-  },
-  {
-    id: 'assembly',
-    title: 'Morning Assembly & Values',
-    category: 'Community',
-    caption: 'Gathering together',
-    variant: 'assembly',
-    spanWide: true,
-  },
+  { photo: 'cultureStage', title: 'Culture & Heritage', category: 'Arts', spanWide: true },
+  { photo: 'soloist', title: 'Singing', category: 'Music' },
+  { photo: 'performers', title: 'Drama & Performance', category: 'Arts' },
+  { photo: 'readingAloud', title: 'Reading Aloud', category: 'Expression' },
+  { photo: 'guests', title: 'Our Families', category: 'Community' },
+  { photo: 'assembly', title: 'Morning Assembly', category: 'Community', spanWide: true },
+];
+
+/** The full gallery on the News page. */
+export const GALLERY: ActivityTile[] = [
+  ...ACTIVITIES,
+  { photo: 'pupils', title: 'Our Pupils', category: 'Community' },
+  { photo: 'choir', title: 'Songs with Actions', category: 'Music' },
+  { photo: 'culture', title: 'Flags & Traditional Dress', category: 'Arts' },
+  { photo: 'speaker', title: 'Public Speaking', category: 'Expression' },
+  { photo: 'assemblyYard', title: 'Morning Prayer', category: 'Community' },
+  { photo: 'youngSingers', title: 'Our Young Singers', category: 'Music' },
 ];
 
 // The school's own notices, newest first. Term dates and the BECE are added to the

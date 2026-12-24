@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Montserrat", "Arial Black", system-ui, sans-serif;
+  --font-display: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Mr De Haviland", "Segoe Script", cursive;
   --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -9,7 +10,7 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #1B1A1C;
+    color: #17394A;
     background-color: #FFFFFF;
   }
 
@@ -19,41 +20,40 @@
   }
 
   :focus-visible {
-    outline: 3px solid #C70064;
+    outline: 3px solid #8A5F3C;
     outline-offset: 2px;
   }
 }
 
-/* Page and section titles: heavy capitals, as in the template */
-h1, h2 {
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 1.12;
+/* Page and section titles, as in the template */
+@layer base {
+  h1, h2 {
+    font-weight: 600;
+    color: #28576F;
+    line-height: 1.18;
+  }
 }
 
-/* Orange marker stroke behind the last words of a title */
-.marker {
-  background: linear-gradient(#EFA029, #EFA029) 0 88% / 100% 0.3em no-repeat;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  padding-inline: 0.06em;
-}
-
-/* Tall arch frame for photographs */
-.arch {
-  border-radius: 9999px 9999px 0 0;
-  overflow: hidden;
+/* Tan second colour for the closing words of a title */
+.title-accent {
+  color: #A87B56;
 }
 
 .ink-panel {
   position: relative;
   overflow: hidden;
-  background: #1B1A1C;
+  background: #1F4A60;
+}
+
+/* Soft aqua ring around the round hero photo */
+.photo-ring {
+  border-radius: 9999px;
+  background: linear-gradient(160deg, #E2F4F4 0%, #D3EAF0 60%, #BFDCE5 100%);
+  box-shadow: 0 30px 60px -30px rgba(40, 87, 111, 0.45);
 }
 
 .soft-card-shadow {
-  box-shadow: 0 12px 34px -18px rgba(27, 26, 28, 0.2), 0 2px 6px -2px rgba(27, 26, 28, 0.06);
+  box-shadow: 0 12px 34px -18px rgba(40, 87, 111, 0.2), 0 2px 6px -2px rgba(40, 87, 111, 0.06);
 }
 
 /* Smooth page enter */
