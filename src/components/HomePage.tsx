@@ -489,6 +489,9 @@ export function HomePage({ onNavigate, onScrollToEnquiry }: HomePageProps) {
           </div>
 
           <div className="mt-9 grid gap-5 md:grid-cols-2">
+            {filteredNews.length === 0 && (
+              <p className="text-sm text-[#000E1E]/70">Nothing to show here at the moment.</p>
+            )}
             {filteredNews.map((item) => (
               <article
                 key={item.id}

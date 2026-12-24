@@ -1,0 +1,62 @@
+name: Update GES data
+
+on:
+  schedule:
+    - cron: '23 4 * * *' # every day at 04:23 in Accra
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: update-ges-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Refresh official headlines and raise reminders
+        run: node scripts/update-ges-data.mjs
+
+      # Official headlines go straight to the live site, once the site still builds.
+      - name: Publish new headlines
+        run: |
+          if git diff --quiet -- src/data/official-notices.json; then exit 0; fi
+          npm run lint
+          npm run build
+          git commit -m 'Update official GES and NaCCA headlines' -- src/data/official-notices.json
+          git push origin HEAD:main
+
+      # A changed curriculum is never published unseen: it waits on its own branch.
+      - name: Check for a changed curriculum
+        run: |
+          npm run curriculum
+          if git diff --quiet -- src/data/curriculum.json; then exit 0; fi
+          npm run lint
+          npm run build
+          git fetch origin curriculum-update 2>/dev/null || true
+          if git diff --quiet FETCH_HEAD -- src/data/curriculum.json 2>/dev/null; then exit 0; fi
+          git checkout -B curriculum-update
+          git commit -m 'Update curriculum topics' -- src/data/curriculum.json
+          git push --force origin curriculum-update
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Curriculum change ready to check ($(date +%F))" \
+            --body "The published curriculum standards have changed. Check the new topics, then open a pull request to put them on the website: https://github.com/$GITHUB_REPOSITORY/compare/main...curriculum-update?expand=1"
+        env:
+          GH_TOKEN: ${{ github.token }}

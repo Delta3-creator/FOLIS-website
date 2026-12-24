@@ -1,3 +1,7 @@
+import { formatDates, getCalendarNews, getSchoolYear, type NewsItem } from './schoolYear';
+
+export const SCHOOL_YEAR = getSchoolYear();
+
 export type PageId =
   | 'home'
   | 'about'
@@ -24,7 +28,7 @@ export const SCHOOL_INFO = {
   whatsappNumber: '233245147820', // Assumes the first line is on WhatsApp — confirm
   email: '', // Hidden across the site until the school has an email address
   hours: 'Mon – Thu 6 am – 4 pm · Fri 6 am – 3 pm',
-  academicYear: '2026/2027',
+  academicYear: SCHOOL_YEAR.year,
   levelsLabel: 'Crèche, Kindergarten, Primary & JHS',
 };
 
@@ -109,8 +113,14 @@ export const WELCOME_FIGURES: KeyFigure[] = [
 export const STATS_BAND_FIGURES: KeyFigure[] = [
   { value: '4', label: 'Stages of Learning', note: 'Crèche, Kindergarten, Primary & JHS' },
   { value: '11', label: 'Basic School Years', note: 'KG 1–2, Basic 1–6 and JHS 1–3' },
-  { value: '3', label: 'Terms a Year', note: 'GES 2026/2027 calendar for basic schools' },
-  { value: '5 May', label: 'BECE 2027 Begins', note: 'Runs to 12 May 2027, per GES' },
+  { value: '3', label: 'Terms a Year', note: `GES ${SCHOOL_YEAR.year} calendar for basic schools` },
+  ...(SCHOOL_YEAR.exam
+    ? [{
+        value: formatDates(SCHOOL_YEAR.exam.start!).split(' ').slice(0, 2).join(' '),
+        label: `${SCHOOL_YEAR.exam.event} Begins`,
+        note: `Runs to ${formatDates(SCHOOL_YEAR.exam.end!)}, per GES`,
+      }]
+    : []),
 ];
 
 export interface ActivityTile {
@@ -169,64 +179,11 @@ export const ACTIVITIES: ActivityTile[] = [
   },
 ];
 
-export interface NewsItem {
-  id: string;
-  type: 'News' | 'Event' | 'Announcement';
-  day: string;
-  month: string;
-  year: string;
-  title: string;
-  summary: string;
-  location: string;
-}
+// The school's own notices, newest first. Term dates and the BECE are added to the
+// news automatically from school-calendar.json, so only put other news here.
+export const SCHOOL_NEWS: NewsItem[] = [];
 
-// Dates below are from the GES 2026/2027 calendar for basic schools.
-export const NEWS_ITEMS: NewsItem[] = [
-  {
-    id: 'n1',
-    type: 'Announcement',
-    day: '05',
-    month: 'JAN',
-    year: '2027',
-    title: 'Term 2 begins',
-    summary:
-      'The GES calendar opens the second term on Tuesday 5 January 2027. Please call the school office to confirm our reopening arrangements.',
-    location: 'All Classes',
-  },
-  {
-    id: 'n2',
-    type: 'Event',
-    day: '06',
-    month: 'MAR',
-    year: '2027',
-    title: 'Ghana’s Independence Day',
-    summary:
-      'Ghana marks 70 years of independence on Saturday 6 March 2027, a time to celebrate our heritage and culture with our children.',
-    location: 'National Holiday',
-  },
-  {
-    id: 'n3',
-    type: 'Event',
-    day: '05',
-    month: 'MAY',
-    year: '2027',
-    title: 'BECE 2027',
-    summary:
-      'The Basic Education Certificate Examination runs from Wednesday 5 May to Wednesday 12 May 2027 for JHS 3 candidates across Ghana.',
-    location: 'JHS 3 Candidates',
-  },
-  {
-    id: 'n4',
-    type: 'News',
-    day: '17',
-    month: 'DEC',
-    year: '2026',
-    title: 'Term 1 ends',
-    summary:
-      'The GES calendar closed the first term on 17 December 2026, with vacation from 18 December 2026 to 4 January 2027.',
-    location: 'All Classes',
-  },
-];
+export const NEWS_ITEMS: NewsItem[] = [...SCHOOL_NEWS, ...getCalendarNews()];
 
 export interface Testimonial {
   id: string;
@@ -237,62 +194,6 @@ export interface Testimonial {
 
 // The testimonials section appears once genuine, approved quotes are added here.
 export const TESTIMONIALS: Testimonial[] = [];
-
-export interface CalendarEntry {
-  id: string;
-  term: 'Term 1' | 'Term 2' | 'Term 3';
-  dateLabel: string;
-  event: string;
-  audience: string;
-  category: 'Academic' | 'Holiday' | 'Meeting' | 'Activity';
-}
-
-export const CALENDAR_ENTRIES: CalendarEntry[] = [
-  { id: 'c1', term: 'Term 1', dateLabel: '8 Sep 2026', event: 'School Reopens for Term 1', audience: 'All Pupils & Staff', category: 'Academic' },
-  { id: 'c2', term: 'Term 1', dateLabel: 'To be announced', event: 'New Parents’ Orientation & Meet-the-Teachers', audience: 'New Families', category: 'Meeting' },
-  { id: 'c3', term: 'Term 1', dateLabel: '5–6 Nov 2026', event: 'Mid-Term Break', audience: 'All Classes', category: 'Holiday' },
-  { id: 'c4', term: 'Term 1', dateLabel: 'To be announced', event: 'End-of-Term Examinations', audience: 'Primary & JHS', category: 'Academic' },
-  { id: 'c5', term: 'Term 1', dateLabel: '17 Dec 2026', event: 'Term 1 Ends', audience: 'All Families', category: 'Meeting' },
-
-  { id: 'c6', term: 'Term 2', dateLabel: '5 Jan 2027', event: 'School Reopens for Term 2', audience: 'All Pupils & Staff', category: 'Academic' },
-  { id: 'c7', term: 'Term 2', dateLabel: '6 Mar 2027', event: 'Independence Day', audience: 'Whole School', category: 'Activity' },
-  { id: 'c8', term: 'Term 2', dateLabel: 'To be announced', event: 'PTA General Meeting', audience: 'Parents & Staff', category: 'Meeting' },
-  { id: 'c9', term: 'Term 2', dateLabel: '25 Mar 2027', event: 'Term 2 Ends', audience: 'All Classes', category: 'Academic' },
-
-  { id: 'c10', term: 'Term 3', dateLabel: '20 Apr 2027', event: 'School Reopens for Term 3', audience: 'All Pupils & Staff', category: 'Academic' },
-  { id: 'c11', term: 'Term 3', dateLabel: 'To be announced', event: 'Inter-House Sports & Open Day', audience: 'Whole School', category: 'Activity' },
-  { id: 'c12', term: 'Term 3', dateLabel: 'To be announced', event: 'Mock Examinations (JHS 3)', audience: 'JHS 3 Candidates', category: 'Academic' },
-  { id: 'c13', term: 'Term 3', dateLabel: 'To be announced', event: 'Speech, Prize-Giving & Graduation Day', audience: 'Families & Community', category: 'Activity' },
-  { id: 'c14', term: 'Term 3', dateLabel: '5–12 May 2027', event: 'BECE 2027', audience: 'JHS 3 Candidates', category: 'Academic' },
-  { id: 'c15', term: 'Term 3', dateLabel: '22 Jul 2027', event: 'Term 3 Ends', audience: 'All Classes', category: 'Academic' },
-];
-
-export interface CurriculumItem {
-  id: string;
-  level: 'KG' | 'Primary' | 'JHS';
-  term: 'Term 1' | 'Term 2' | 'Term 3';
-  subject: string;
-  overview: string;
-}
-
-export const CURRICULUM_ITEMS: CurriculumItem[] = [
-  { id: 'cu1', level: 'KG', term: 'Term 1', subject: 'Language & Literacy', overview: 'Letter sounds, listening and speaking, rhymes, storytelling, and early writing.' },
-  { id: 'cu2', level: 'KG', term: 'Term 1', subject: 'Numeracy', overview: 'Counting, sorting and comparing, simple patterns, and everyday shapes.' },
-  { id: 'cu3', level: 'KG', term: 'Term 2', subject: 'Our World & Our People', overview: 'Myself and my family, my community, good hygiene, and Ghanaian heritage.' },
-  { id: 'cu4', level: 'KG', term: 'Term 3', subject: 'Creative Arts & Movement', overview: 'Rhythm and song, drawing and colouring, role-play, and fine-motor skills.' },
-
-  { id: 'cu5', level: 'Primary', term: 'Term 1', subject: 'English Language', overview: 'Reading and comprehension, grammar, vocabulary, oral language, and writing.' },
-  { id: 'cu6', level: 'Primary', term: 'Term 1', subject: 'Mathematics', overview: 'Number, fractions, measurement, shapes, data, and everyday word problems.' },
-  { id: 'cu7', level: 'Primary', term: 'Term 2', subject: 'Science', overview: 'Living things, materials, forces and energy, and simple hands-on investigations.' },
-  { id: 'cu8', level: 'Primary', term: 'Term 2', subject: 'Computing', overview: 'Parts of a computer, safe device use, typing, and basic digital skills.' },
-  { id: 'cu9', level: 'Primary', term: 'Term 3', subject: 'Ghanaian Language & RME', overview: 'Reading and writing a Ghanaian language, alongside respect, faith, and civic duty.' },
-
-  { id: 'cu10', level: 'JHS', term: 'Term 1', subject: 'Mathematics', overview: 'Number, algebra, geometry and measurement, statistics, and probability.' },
-  { id: 'cu11', level: 'JHS', term: 'Term 1', subject: 'Science', overview: 'Matter, living systems, forces and energy, and people and their environment.' },
-  { id: 'cu12', level: 'JHS', term: 'Term 2', subject: 'Social Studies', overview: 'Citizenship, Ghanaian history and culture, the environment, and the economy.' },
-  { id: 'cu13', level: 'JHS', term: 'Term 2', subject: 'Career Technology & Computing', overview: 'Practical design-and-make projects, health and safety, and computing skills.' },
-  { id: 'cu14', level: 'JHS', term: 'Term 3', subject: 'BECE Revision Programme', overview: 'Past-question practice, mock papers with feedback, and exam confidence.' },
-];
 
 export interface SchoolResource {
   id: string;

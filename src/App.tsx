@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { PageId } from './data/schoolContent';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -13,11 +13,13 @@ import {
   AdmissionsPage,
   CalendarPage,
   ContactPage,
-  CurriculumPage,
   NewsGalleryPage,
   ResourcesPage,
   StaffGuidePage,
 } from './components/SubPages';
+
+// Loaded on demand: the full curriculum is much larger than the rest of the site.
+const CurriculumPage = lazy(() => import('./components/CurriculumPage'));
 
 const VALID_PAGES: PageId[] = [
   'home',
@@ -87,7 +89,13 @@ export default function App() {
         {currentPage === 'admissions' && <AdmissionsPage onNavigate={navigate} />}
         {currentPage === 'news' && <NewsGalleryPage onNavigate={navigate} />}
         {currentPage === 'calendar' && <CalendarPage onNavigate={navigate} />}
-        {currentPage === 'curriculum' && <CurriculumPage onNavigate={navigate} />}
+        {currentPage === 'curriculum' && (
+          <Suspense
+            fallback={<p className="px-4 py-24 text-center text-[#000E1E]/70">Loading the curriculum…</p>}
+          >
+            <CurriculumPage onNavigate={navigate} />
+          </Suspense>
+        )}
         {currentPage === 'resources' && <ResourcesPage onNavigate={navigate} />}
         {currentPage === 'contact' && <ContactPage onNavigate={navigate} />}
         {currentPage === 'staff-guide' && <StaffGuidePage onNavigate={navigate} />}
