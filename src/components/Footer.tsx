@@ -7,13 +7,13 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="ink-panel text-white">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8">
+    <footer className="shield-top text-[#05182B]">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 pb-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E6F3F6] p-1 shadow-md">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#D3E5FA] p-1 shadow-md">
                 <img
                   src={SCHOOL_BADGE_SRC}
                   alt="Flower of Love International School badge"
@@ -21,20 +21,20 @@ export function Footer({ onNavigate }: FooterProps) {
                 />
               </span>
               <div>
-                <p className="font-display text-xl font-bold tracking-tight text-white">
+                <p className="font-display text-xl font-bold tracking-tight text-[#A3120B]">
                   {SCHOOL_INFO.name}
                 </p>
-                <p className="mt-0.5 text-sm italic text-[#E6F3F6]/85">
+                <p className="mt-0.5 text-sm italic text-[#05182B]/85">
                   &ldquo;{SCHOOL_INFO.motto}&rdquo;
                 </p>
               </div>
             </div>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#E6F3F6]/80">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#05182B]/85">
               A welcoming learning community in {SCHOOL_INFO.town}, {SCHOOL_INFO.country}.
               Building confident readers, thoughtful citizens, and lifelong learners.
             </p>
-            <p className="mt-4 inline-flex items-start gap-2 text-xs text-[#E6F3F6]/75">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E8CBB1]" aria-hidden="true" />
+            <p className="mt-4 inline-flex items-start gap-2 text-xs text-[#05182B]/85">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1F6B45]" aria-hidden="true" />
               <span>
                 Child safeguarding notice: pupils&apos; photos are published only with
                 signed parental consent and never with full names.
@@ -44,8 +44,8 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-base font-semibold text-white">Quick Links</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#E6F3F6]/80">
+            <h3 className="font-display text-base font-semibold text-[#A3120B]">Quick Links</h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#05182B]/85">
               {[
                 { id: 'home' as PageId, label: 'Home' },
                 { id: 'about' as PageId, label: 'About Us' },
@@ -57,7 +57,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate(link.id)}
-                    className="transition-colors hover:text-white hover:underline hover:underline-offset-4"
+                    className="transition-colors hover:text-[#A3120B] hover:underline hover:underline-offset-4"
                   >
                     {link.label}
                   </button>
@@ -68,10 +68,10 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Academics & Staff */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-base font-semibold text-white">
+            <h3 className="font-display text-base font-semibold text-[#A3120B]">
               Academics &amp; Families
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#E6F3F6]/80">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#05182B]/85">
               {[
                 { id: 'calendar' as PageId, label: 'School Calendar (By Term)' },
                 { id: 'curriculum' as PageId, label: 'Curriculum (Class & Term)' },
@@ -82,7 +82,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate(link.id)}
-                    className="transition-colors hover:text-white hover:underline hover:underline-offset-4"
+                    className="transition-colors hover:text-[#A3120B] hover:underline hover:underline-offset-4"
                   >
                     {link.label}
                   </button>
@@ -93,24 +93,24 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Contacts */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-base font-semibold text-white">Contact Office</h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#E6F3F6]/85">
+            <h3 className="font-display text-base font-semibold text-[#A3120B]">Contact Office</h3>
+            <ul className="mt-4 space-y-3 text-sm text-[#05182B]/85">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E6F3F6]/70" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#05182B]/85" aria-hidden="true" />
                 <span>{SCHOOL_INFO.address}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#E6F3F6]/70" aria-hidden="true" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#05182B]/85" aria-hidden="true" />
                 <span className="flex flex-col gap-1">
                   <a
                     href={`tel:${SCHOOL_INFO.phone.replace(/[^\d+]/g, '')}`}
-                    className="hover:text-white hover:underline"
+                    className="hover:text-[#A3120B] hover:underline"
                   >
                     {SCHOOL_INFO.phone}
                   </a>
                   <a
                     href={`tel:${SCHOOL_INFO.phoneAlt.replace(/[^\d+]/g, '')}`}
-                    className="hover:text-white hover:underline"
+                    className="hover:text-[#A3120B] hover:underline"
                   >
                     {SCHOOL_INFO.phoneAlt}
                   </a>
@@ -118,24 +118,25 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               {SCHOOL_INFO.email && (
                 <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 shrink-0 text-[#E6F3F6]/70" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#05182B]/85" aria-hidden="true" />
                   <a
                     href={`mailto:${SCHOOL_INFO.email}`}
-                    className="break-all hover:text-white hover:underline"
+                    className="break-all hover:text-[#A3120B] hover:underline"
                   >
                     {SCHOOL_INFO.email}
                   </a>
                 </li>
               )}
               <li className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-[#E6F3F6]/70" aria-hidden="true" />
+                <Clock className="h-4 w-4 shrink-0 text-[#05182B]/85" aria-hidden="true" />
                 <span>{SCHOOL_INFO.hours}</span>
               </li>
             </ul>
           </div>
         </div>
-
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-[#E6F3F6]/70 sm:flex-row sm:items-center">
+      </div>
+      <div className="bg-[#05182B] text-[#E4F0FE]">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-4 py-4 text-xs sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p>
             &copy; {new Date().getFullYear()} {SCHOOL_INFO.name}. All rights reserved.
           </p>
