@@ -1,20 +1,44 @@
-import { ExternalLink, Navigation } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { SCHOOL_INFO, SCHOOL_MAP } from '../data/schoolContent';
 
 /** Live Google Map (no API key needed). Edit SCHOOL_MAP in schoolContent.ts to move the pin. */
 export function SchoolMap({ className = '' }: { className?: string }) {
   const place = encodeURIComponent(SCHOOL_MAP.query);
+  const [blocked, setBlocked] = useState(false);
+
+  // Some in-app previews forbid embedded pages, which would leave an empty box.
+  useEffect(() => {
+    const onViolation = (e: SecurityPolicyViolationEvent) => {
+      if (/^(frame|child|default)-src/.test(e.effectiveDirective)) setBlocked(true);
+    };
+    document.addEventListener('securitypolicyviolation', onViolation);
+    return () => document.removeEventListener('securitypolicyviolation', onViolation);
+  }, []);
 
   return (
     <div className={`overflow-hidden rounded-3xl bg-white ring-1 ring-[#000E1E]/8 soft-card-shadow ${className}`}>
-      <iframe
-        title={`Map to ${SCHOOL_INFO.name}, ${SCHOOL_INFO.town}`}
-        src={`https://www.google.com/maps?q=${place}&z=${SCHOOL_MAP.zoom}&output=embed`}
-        className="block h-72 w-full border-0 sm:h-80"
-        loading="lazy"
-        allowFullScreen
-        referrerPolicy="no-referrer-when-downgrade"
-      />
+      {blocked ? (
+        <div className="flex h-72 w-full flex-col items-center justify-center bg-[#E4F0FF] p-6 text-center sm:h-80">
+          <MapPin className="h-8 w-8 text-[#A00D03]" aria-hidden="true" />
+          <p className="mt-3 font-serif text-lg font-semibold text-[#000E1E]">
+            {SCHOOL_INFO.name}
+          </p>
+          <p className="mt-1 max-w-xs text-sm text-[#000E1E]/75">
+            The live map can&apos;t be shown in this viewer. Use the buttons below to
+            open it in Google Maps.
+          </p>
+        </div>
+      ) : (
+        <iframe
+          title={`Map to ${SCHOOL_INFO.name}, ${SCHOOL_INFO.town}`}
+          src={`https://www.google.com/maps?q=${place}&z=${SCHOOL_MAP.zoom}&output=embed`}
+          className="block h-72 w-full border-0 sm:h-80"
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      )}
       <div className="p-5">
         <p className="mb-3 text-xs leading-relaxed text-[#000E1E]/70">
           Plus code: {SCHOOL_MAP.plusCode}
