@@ -74,7 +74,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#000E1E]">
+    <div className="flex min-h-screen flex-col bg-white text-[#1B1A1C]">
       <Header
         currentPage={currentPage}
         onNavigate={navigate}
@@ -91,7 +91,7 @@ export default function App() {
         {currentPage === 'calendar' && <CalendarPage onNavigate={navigate} />}
         {currentPage === 'curriculum' && (
           <Suspense
-            fallback={<p className="px-4 py-24 text-center text-[#000E1E]/70">Loading the curriculum…</p>}
+            fallback={<p className="px-4 py-24 text-center text-[#1B1A1C]/70">Loading the curriculum…</p>}
           >
             <CurriculumPage onNavigate={navigate} />
           </Suspense>

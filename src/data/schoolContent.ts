@@ -15,6 +15,12 @@ export type PageId =
 
 export const SCHOOL_BADGE_SRC = '/assets/aistudio/IMG-20260123-WA0000_3_f4a12418.jpg';
 
+// The large arched picture on the home page. To use a school photo, put the file in
+// public/assets and set, for example:
+//   { src: '/assets/hero.jpg', alt: 'Pupils reading in class' }
+// Use only photos of pupils whose parents have given signed consent.
+export const HERO_PHOTO: { src: string; alt: string } | null = null;
+
 export const SCHOOL_INFO = {
   name: 'Flower of Love International School',
   shortName: 'Flower of Love',

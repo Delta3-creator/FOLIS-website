@@ -108,7 +108,8 @@ export function getSchoolYear(now: string = today()) {
   });
 
   const exam = current.terms.flatMap((t) => t.events).find((e) => e.exam === 'BECE' && e.start);
-  return { year: current.year, source: current.source, term, inSession, status, entries, exam };
+  const onVacation = Boolean(upcoming) && !inSession;
+  return { onVacation, year: current.year, source: current.source, term, inSession, status, entries, exam };
 }
 
 /** The next three dated events, followed by the most recent one if it is still fresh. */
