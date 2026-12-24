@@ -178,7 +178,7 @@ export function AdmissionsPage({ onNavigate }: { onNavigate: (page: PageId) => v
     <div className="animate-gentle-rise">
       <PageHeader
         kicker={`Admissions · ${SCHOOL_INFO.academicYear}`}
-        title="Joining Flower of Love Int. School"
+        title="Joining Flower of Love International School"
         description="Clear, supportive steps for families applying to Crèche, Kindergarten, Primary, or Junior High School."
         onBackHome={() => onNavigate('home')}
       />

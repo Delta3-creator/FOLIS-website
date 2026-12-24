@@ -77,30 +77,31 @@ export function Header({ currentPage, onNavigate, onEnquire }: HeaderProps) {
 
       {/* Main sticky header — clean 3-zone contract */}
       <header className="sticky top-0 z-40 border-b border-[#000E1E]/8 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:gap-8 lg:px-8">
-          {/* Zone 1: Badge + Single-line brand wordmark */}
+        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-8 lg:px-8">
+          {/* Zone 1: Badge + full school name (two lines below lg) */}
           <button
             type="button"
             onClick={() => handleNav('home')}
-            className="group flex min-w-0 shrink-0 items-center gap-2.5 text-left focus-visible:rounded-full"
-            aria-label="Flower of Love Int. School home"
+            className="group flex min-w-0 shrink-0 items-center gap-2 text-left sm:gap-2.5 focus-visible:rounded-full"
+            aria-label="Flower of Love International School home"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E4F0FF] p-0.5 ring-1 ring-[#000E1E]/10 transition-transform duration-200 group-hover:scale-105">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden max-[359px]:h-9 max-[359px]:w-9 rounded-full bg-[#E4F0FF] p-0.5 ring-1 ring-[#000E1E]/10 transition-transform duration-200 group-hover:scale-105">
               <img
                 src={SCHOOL_BADGE_SRC}
                 alt="Flower of Love International School badge"
                 className="h-full w-full rounded-full object-contain"
               />
             </span>
-            <span className="font-serif text-lg font-bold tracking-tight text-[#000E1E] whitespace-nowrap sm:text-[1.2rem]">
-              Flower of Love
+            <span className="font-serif text-[0.85rem] leading-tight max-[359px]:text-[0.72rem] font-bold tracking-tight text-[#000E1E] whitespace-nowrap min-[380px]:text-[0.95rem] sm:text-[1.1rem] md:text-base lg:text-[1.2rem]">
+              <span className="block lg:inline">Flower of Love</span>{' '}
+              <span className="block lg:inline">International School</span>
             </span>
           </button>
 
           {/* Zone 2: Primary single-line nav links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-7 md:flex"
+            className="hidden items-center gap-4 md:flex lg:gap-7"
           >
             {PRIMARY_NAV.map((item) => {
               const isActive = currentPage === item.id;
@@ -128,11 +129,11 @@ export function Header({ currentPage, onNavigate, onEnquire }: HeaderProps) {
           </nav>
 
           {/* Zone 3: Single primary action + mobile drawer button */}
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <button
               type="button"
               onClick={onEnquire}
-              className="inline-flex h-10 items-center justify-center rounded-full bg-[#A00D03] px-5 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-sm transition-all duration-200 hover:bg-[#7D0902] active:scale-[0.98]"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-[#A00D03] px-3 text-xs font-semibold max-[359px]:px-2.5 sm:px-5 sm:text-sm text-white whitespace-nowrap shrink-0 shadow-sm transition-all duration-200 hover:bg-[#7D0902] active:scale-[0.98]"
             >
               Enquire Now
             </button>
