@@ -78,23 +78,23 @@ export function Header({ currentPage, onNavigate, onEnquire }: HeaderProps) {
       {/* Main sticky header — clean 3-zone contract */}
       <header className="sticky top-0 z-40 border-b border-[#1B1A1C]/8 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-8 lg:px-8">
-          {/* Zone 1: Badge + full school name (two lines below lg) */}
+          {/* Zone 1: Badge + full school name (two lines below xl) */}
           <button
             type="button"
             onClick={() => handleNav('home')}
             className="group flex min-w-0 shrink-0 items-center gap-2 text-left sm:gap-2.5 focus-visible:rounded-full"
             aria-label="Flower of Love International School home"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden max-[359px]:h-8 max-[359px]:w-8 rounded-full bg-[#F3F3F4] p-0.5 ring-1 ring-[#1B1A1C]/10 transition-transform duration-200 group-hover:scale-105">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden max-[374px]:h-8 max-[374px]:w-8 rounded-full bg-[#F3F3F4] p-0.5 ring-1 ring-[#1B1A1C]/10 transition-transform duration-200 group-hover:scale-105">
               <img
                 src={SCHOOL_BADGE_SRC}
                 alt="Flower of Love International School badge"
                 className="h-full w-full rounded-full object-contain"
               />
             </span>
-            <span className="font-display text-[0.85rem] leading-tight max-[359px]:text-[0.66rem] font-bold tracking-tight text-[#1B1A1C] whitespace-nowrap min-[380px]:text-[0.95rem] sm:text-[1.1rem] md:text-base lg:text-[1.2rem]">
-              <span className="block lg:inline">Flower of Love</span>{' '}
-              <span className="block lg:inline">International School</span>
+            <span className="font-display text-[0.85rem] leading-tight max-[374px]:text-[0.66rem] font-bold tracking-tight text-[#1B1A1C] whitespace-nowrap min-[380px]:text-[0.95rem] sm:text-[1.1rem] md:text-base lg:text-[1.2rem]">
+              <span className="block xl:inline">Flower of Love</span>{' '}
+              <span className="block xl:inline">International School</span>
             </span>
           </button>
 
@@ -133,7 +133,7 @@ export function Header({ currentPage, onNavigate, onEnquire }: HeaderProps) {
             <button
               type="button"
               onClick={onEnquire}
-              className="inline-flex h-10 items-center justify-center rounded-full bg-[#00CC2F] px-3 text-xs font-semibold max-[359px]:px-2 sm:px-5 sm:text-sm text-[#1B1A1C] whitespace-nowrap shrink-0 shadow-sm transition-all duration-200 hover:bg-[#00B52A] active:scale-[0.98]"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-[#00CC2F] px-3 text-xs font-semibold max-[374px]:px-2 sm:px-5 sm:text-sm text-[#1B1A1C] whitespace-nowrap shrink-0 shadow-sm transition-all duration-200 hover:bg-[#00B52A] active:scale-[0.98]"
             >
               Enquire Now
             </button>
